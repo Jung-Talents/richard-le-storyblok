@@ -1,0 +1,20 @@
+<svg width="45" height="40" viewBox="0 0 45 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="45" height="40" rx="2" fill="#EAEFF4" />
+    <g filter="url(#filter0_b_1239_289)">
+        <path d="M37 29L8 10" stroke="black" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        <path d="M37 10L8 29" stroke="black" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+    </g>
+    <defs>
+        <filter id="filter0_b_1239_289" x="-7" y="-7" width="59" height="54"
+            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix" />
+            <feGaussianBlur in="BackgroundImageFix" stdDeviation="3.5" />
+            <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1239_289" />
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1239_289"
+                result="shape" />
+        </filter>
+    </defs>
+</svg>
+    

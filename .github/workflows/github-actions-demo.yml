@@ -1,0 +1,28 @@
+name: CI - Check and Build Richard Le Project
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 18.20.1
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.1'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run build
+        run: npm run build

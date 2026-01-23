@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.react-datepicker-wrapper {
+  @apply w-full;
+}
+
+@media (min-width: 640px) {
+  .Toastify__toast-container--top-right {
+    top: 15vh !important; /* Adjust this value to move it down */
+  }
+}
+
+@media (max-width: 640px) {
+  .Toastify__toast-container--top-right {
+    top: 10vh !important; /* Adjust this value to move it down */
+  }
+}

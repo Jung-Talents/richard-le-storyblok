@@ -1,0 +1,15 @@
+echo 'Running lint and build before commit...'
+
+# Run lint
+if ! npm run lint; then
+  echo 'Linting failed! Please fix the issues and try again.'
+  exit 1
+fi
+
+# Run build
+if ! npm run build; then
+  echo 'Better call Vincent... Because your build failed.'
+  exit 1
+fi
+
+echo 'Linting and build successful. Proceeding with commit.'
