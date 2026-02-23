@@ -3,36 +3,40 @@ import { useEffect, useState } from "react";
 import AwardIcon from "public/icon/award.svg";
 import { storyblokEditable } from "@storyblok/react";
 import type { DiscountBannerStoryblok } from "@/types/storyblok";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface DiscountBannerProps {
   blok?: DiscountBannerStoryblok;
 }
 
 export default function DiscountBanner({ blok }: DiscountBannerProps) {
+  const { language } = useLanguage();
+
   // Default items matching original design
   const defaultItems = [
-    "We have coupon/discount 10%",
-    "We have coupon/discount 10%",
-    "We have coupon/discount 10%",
-    "We have coupon/discount 10%",
-    "We have coupon/discount 10%",
-    "We have coupon/discount 10%",
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
+    { text_en: "We have coupon/discount 10%", text_vi: "Chúng tôi có phiếu/giảm giá 10%" },
   ];
 
   // Extract items from Storyblok - handle nested block structure
-  // Items come as array of objects with {text, _uid, component} from Storyblok
+  // Items come as array of objects with {text_en, text_vi, _uid, component} from Storyblok
   const itemsList = blok?.items && Array.isArray(blok.items) && blok.items.length > 0
     ? blok.items
     : defaultItems;
 
   // Convert items to displayable format - handle both string and object formats
   const discountItems = itemsList.map((item: any) => {
-    // Item could be: string OR {text, _uid, component} object
+    // Item could be: string OR {text_en, text_vi, _uid, component} object
     if (typeof item === 'string') {
       return { text: item };
     }
-    // For Storyblok nested block structure
-    return { text: item?.text || '' };
+    // For Storyblok nested block structure with bilingual fields
+    const text = language === 'VI' ? (item?.text_vi || item?.text || '') : (item?.text_en || item?.text || '');
+    return { text };
   }).filter(item => item.text); // Only show items with valid text
   
   const [visibleItemsCount, setVisibleItemsCount] = useState(4);

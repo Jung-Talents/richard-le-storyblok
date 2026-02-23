@@ -1,12 +1,18 @@
 import type { BenefitItemBlockStoryblok } from '@/types/storyblok';
 import { storyblokEditable } from '@storyblok/react';
 import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface BenefitItemProps {
   blok: BenefitItemBlockStoryblok;
 }
 
 export default function BenefitItem({ blok }: BenefitItemProps) {
+  const { language } = useLanguage();
+  
+  // Get language-specific text
+  const text = language === 'VI' ? blok.text_vi : blok.text_en;
+
   // Match original BenefitInfoCard styling from src/components/BenefitInfoCard.tsx
   return (
     <div
@@ -21,7 +27,7 @@ export default function BenefitItem({ blok }: BenefitItemProps) {
           width={40}
           height={40}
         />
-        <p className="pt-4 text-body text-left">{blok.text}</p>
+        <p className="pt-4 text-body text-left">{text}</p>
       </div>
       <div className="border-b-[1px] border-595959">
         <p className="pb-2 text-595959 text-subtext">{blok.number}</p>

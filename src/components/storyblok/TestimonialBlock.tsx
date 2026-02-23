@@ -7,6 +7,7 @@ import { Review } from "@/interfaces/testimonial";
 import NavigationButton from "@/components/NavigationButton";
 import ReviewOnGoogleButton from "@/components/ReviewOnGoogleButton";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import "swiper/css";
 import "swiper/css/navigation";
 
@@ -36,6 +37,7 @@ export default function TestimonialBlock({ blok }: TestimonialBlockProps) {
   const [isEnd, setIsEnd] = useState(false);
   const [isLaptop, setIsLaptop] = useState<boolean>(false);
   const swiperRef = useRef<any>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const swiper = swiperRef.current;
@@ -80,12 +82,19 @@ export default function TestimonialBlock({ blok }: TestimonialBlockProps) {
     swiperRef.current?.slidePrev();
   };
 
+  // Get language-specific title
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+
   // Convert Storyblok reviews to Review format
   const reviews = blok.reviews.map((review: ReviewBlockStoryblok) => {
+    // Get language-specific content
+    const contentRaw = language === 'VI' ? review.content_vi : review.content_en;
+    const reviewTitle = language === 'VI' ? review.title_vi : review.title_en;
+
     // Convert rich text content to plain text by rendering and extracting text
-    const renderedContent = typeof review.content === 'string' 
-      ? review.content 
-      : renderRichText(review.content) as any;
+    const renderedContent = typeof contentRaw === 'string' 
+      ? contentRaw 
+      : renderRichText(contentRaw) as any;
     
     // If it's an object with children, extract text content
     let contentText = '';
@@ -95,15 +104,14 @@ export default function TestimonialBlock({ blok }: TestimonialBlockProps) {
       // Extract text from rendered structure
       contentText = extractTextFromRichText(renderedContent);
     } else {
-      contentText = String(review.content || '');
+      contentText = String(contentRaw || '');
     }
 
     return {
-      title: review.title,
+      title: reviewTitle,
       content: contentText,
       rating: review.rating,
       userName: review.name,
-      image: typeof review.image === "string" ? review.image : review.image?.filename,
     } as Review;
   });
 
@@ -115,7 +123,7 @@ export default function TestimonialBlock({ blok }: TestimonialBlockProps) {
       {/* Header with title and controls */}
       <div className="lg:flex lg:justify-between">
         <h5 className="text-h5 text-1F1F1F mb-4 lg:max-w-48 xl:ml-[70px]">
-          {blok.title}
+          {title}
         </h5>
         <div className="flex flex-col lg:w-[75%] gap-4">
           <div className="mb-4">

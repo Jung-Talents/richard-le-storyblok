@@ -3,12 +3,19 @@ import Link from "next/link";
 import Logo from "public/icon/logo-navbar.svg";
 import { storyblokEditable } from "@storyblok/react";
 import type { ContentBannerStoryblok } from "@/types/storyblok";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ContentBannerCardProps {
   blok: ContentBannerStoryblok;
 }
 
 export default function ContentBannerCard({ blok }: ContentBannerCardProps) {
+  const { language } = useLanguage();
+
+  // Get language-specific text
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+  const buttonText = language === 'VI' ? blok.buttonText_vi : blok.buttonText_en;
+
   // Get background image URL from Storyblok
   const backgroundImageUrl = blok.backgroundImage
     ? typeof blok.backgroundImage === 'string'
@@ -46,17 +53,17 @@ export default function ContentBannerCard({ blok }: ContentBannerCardProps) {
             />
           </Link>
           <p className="text-h4 mbl:max-w-[284px] max-w-[250px] select-none">
-            {blok.title || "Start finding your perfect home now!"}
+            {title || "Start finding your perfect home now!"}
           </p>
           {/* Contact Us Button */}
           <div>
             <Link
               href={blok.buttonLink || "/contact-us"}
               rel="noopener noreferrer"
-              aria-label={blok.buttonText || "Contact us"}
+              aria-label={buttonText || "Contact us"}
               className="bg-secondary hover:bg-BC930E py-2 px-6 rounded-full text-white text-body-medium"
             >
-              {blok.buttonText || "Contact us"}
+              {buttonText || "Contact us"}
             </Link>
           </div>
         </div>

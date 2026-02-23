@@ -1,8 +1,10 @@
 import type { StoryblokStory } from "storyblok-generate-ts";
 
 export interface BannerBlockStoryblok {
-  largeText: string;
-  shortText: string;
+  largeText_en: string;
+  largeText_vi: string;
+  shortText_en: string;
+  shortText_vi: string;
   backgroundImage: {
     alt?: string;
     copyright?: string;
@@ -19,7 +21,8 @@ export interface BannerBlockStoryblok {
 
 export interface DiscountBannerStoryblok {
   items?: Array<{
-    text: string;
+    text_en: string;
+    text_vi: string;
     _uid: string;
   }> | string[];
   _uid: string;
@@ -27,9 +30,12 @@ export interface DiscountBannerStoryblok {
 }
 
 export interface IntroductionBlockStoryblok {
-  title: string;
-  content: any; // Richtext field
-  textLink: string;
+  title_en: string;
+  title_vi: string;
+  content_en: any; // Richtext field
+  content_vi: any; // Richtext field
+  textLink_en: string;
+  textLink_vi: string;
   image: {
     alt?: string;
     copyright?: string;
@@ -44,9 +50,12 @@ export interface IntroductionBlockStoryblok {
 }
 
 export interface OurStoryBlockStoryblok {
-  title: string;
-  content: any; // Richtext field
-  textLink: string;
+  title_en: string;
+  title_vi: string;
+  content_en: any; // Richtext field
+  content_vi: any; // Richtext field
+  textLink_en: string;
+  textLink_vi: string;
   image: {
     alt?: string;
     copyright?: string;
@@ -61,8 +70,10 @@ export interface OurStoryBlockStoryblok {
 }
 
 export interface ContentBannerStoryblok {
-  title: string;
-  buttonText: string;
+  title_en: string;
+  title_vi: string;
+  buttonText_en: string;
+  buttonText_vi: string;
   buttonLink: string;
   logoLink?: string;
   backgroundImage?: {
@@ -76,7 +87,8 @@ export interface ContentBannerStoryblok {
 
 export interface BenefitItemBlockStoryblok {
   number: string;
-  text: string;
+  text_en: string;
+  text_vi: string;
   iconName: string;
   icon: {
     alt?: string;
@@ -88,16 +100,23 @@ export interface BenefitItemBlockStoryblok {
 }
 
 export interface BenefitsBlockStoryblok {
-  title: string;
-  summary: string;
+  title_en: string;
+  title_vi: string;
+  summary_en: string;
+  summary_vi: string;
   benefitItems: BenefitItemBlockStoryblok[];
-  expertiseTitle: string;
-  expertiseSummary: string;
+  expertiseTitle_en: string;
+  expertiseTitle_vi: string;
+  expertiseSummary_en: string;
+  expertiseSummary_vi: string;
   expertiseItems: ExpertiseItemBlockStoryblok[];
-  expertiseButtonText: string;
+  expertiseButtonText_en: string;
+  expertiseButtonText_vi: string;
   expertiseButtonLink: string;
-  storyTitle: string;
-  storySummary: string;
+  storyTitle_en: string;
+  storyTitle_vi: string;
+  storySummary_en: string;
+  storySummary_vi: string;
   successImages: SuccessImageBlockStoryblok[];
   _uid: string;
   component: "benefits";
@@ -105,8 +124,10 @@ export interface BenefitsBlockStoryblok {
 }
 
 export interface ExpertiseItemBlockStoryblok {
-  title: string;
-  detail: string;
+  title_en: string;
+  title_vi: string;
+  detail_en: string;
+  detail_vi: string;
   image:
     | {
         filename: string;
@@ -130,8 +151,10 @@ export interface SuccessImageBlockStoryblok {
 }
 
 export interface SuccessStoriesCarouselStoryblok {
-  title: string;
-  summary: string;
+  title_en: string;
+  title_vi: string;
+  summary_en: string;
+  summary_vi: string;
   successImages: SuccessImageBlockStoryblok[];
   _uid: string;
   component: "success-stories-carousel";
@@ -139,19 +162,18 @@ export interface SuccessStoriesCarouselStoryblok {
 
 export interface ReviewBlockStoryblok {
   name: string;
-  title: string;
-  content: string;
+  title_en: string;
+  title_vi: string;
+  content_en: string;
+  content_vi: string;
   rating: number;
-  image?: {
-    filename: string;
-    id: number;
-  };
   _uid: string;
   component: "review";
 }
 
 export interface TestimonialsBlockStoryblok {
-  title: string;
+  title_en: string;
+  title_vi: string;
   reviews: ReviewBlockStoryblok[];
   _uid: string;
   component: "testimonials";

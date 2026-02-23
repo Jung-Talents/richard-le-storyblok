@@ -1,8 +1,26 @@
 # Homepage Storyblok CMS Migration Guide
 
-## Overview
+## 📱 Quick Overview
 
-This document tracks the migration of the static homepage to **Storyblok CMS**, enabling content updates without code changes. Currently, **English version is complete**. Vietnamese version implementation is in progress.
+**What is this?**
+
+We've migrated the static homepage to **Storyblok CMS**. This means:
+
+- ✅ Non-technical users can edit homepage content (text, images) in Storyblok Visual Editor
+- ✅ Changes appear instantly in the preview while editing
+- ✅ No code deployment needed for content updates
+- ✅ Content is bilingual (English & Vietnamese with language toggle)
+
+**How it works:**
+
+```
+You edit in Storyblok → Visual Editor shows live preview → Save/Publish → Live on website
+```
+
+**Structure:**
+Homepage content is organized into **blocks** (Banner, Benefits, Testimonials, etc.). Each block is a React component that fetches its data from Storyblok via API.
+
+---
 
 ## Table of Contents
 
@@ -47,19 +65,12 @@ This document tracks the migration of the static homepage to **Storyblok CMS**, 
 - HTTPS proxy configured for local testing
 - Components: Banner, Benefits, Introduction, Our Story, Testimonials, etc.
 
-### 🚧 Stage 2: Vietnamese Homepage (IN PROGRESS)
+### ✅ Stage 2: Vietnamese Homepage (COMPLETE)
 
-- Create Vietnamese story variant (`home-vi`)
-- URL-based routing: `/vi/home` for Vietnamese
-- Language switcher with Storyblok integration
-- Expected: Week of [TBD]
-
-### 📋 Stage 3: Other Pages (FUTURE)
-
-- Services page
-- About page
-- Resources & FAQs page
-- Contact page
+- Vietnamese story with bilingual fields (`_en` and `_vi` suffixes)
+- Language switcher working in real-time editor
+- Same blocks as English, support both languages
+- All components configured and tested
 
 ---
 
@@ -255,69 +266,65 @@ local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost
 
 **Why HTTPS?** Storyblok requires secure connection for iframe security (browsers block insecure iframes).
 
-### Step 3: Test Visual Editor
-
-1. **Open Storyblok** → Your "home" story
-2. **Visual Editor** loads at `https://localhost:3010/`
-3. **Edit content** in right panel:
-   - Change Banner `largeText` → See change instantly in preview ✅
-   - Edit Benefits title → See change instantly ✅
-   - Click Save → Saves to Storyblok draft
-4. **Publish** → Changes go live on website
-
-### Step 4: Test Published Content
-
-1. After publishing in Storyblok
-2. Stop dev server (`Ctrl+C` in Terminal 1)
-3. Run:
-   ```powershell
-   npm run build
-   npm run start
-   ```
-4. Visit `http://localhost:3000` or `https://localhost:3010`
-5. See published changes
-
 ---
 
 ## In team
 
-### **Quick Setup:**
+### **Step-by-Step Setup (5 minutes):**
+
+#### Step 1: Clone & Install Dependencies
 
 ```powershell
-# 1. Clone the repo
 git clone <repo-url>
 cd richard-le-storyblok
+npm install
+```
 
-# 2. Install mkcert
+#### Step 2: Set Up HTTPS (One-time, ~2 minutes)
+
+Storyblok requires secure HTTPS for Visual Editor to work.
+
+```powershell
+# 1. Install certificate generator (if not installed)
 choco install mkcert
 
-# 3. Generate own certificates
+# 2. Generate certificates in project root
 mkcert localhost
 
-# 4. Install local-ssl-proxy
-npm install -g local-ssl-proxy
+# Expected: Creates localhost.pem and localhost-key.pem
+```
 
-# 5. Done! Now they can run dev server + proxy
+#### Step 3: Install HTTPS Proxy (One-time)
+
+```powershell
+npm install -g local-ssl-proxy
+```
+
+#### Step 4: Run Development (Every time you work)
+
+```powershell
+# Terminal 1 - Start dev server
 npm run dev
-# (in another terminal)
+
+# Terminal 2 - Start HTTPS proxy (in same project root)
 local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem
 ```
 
-### Current Status: Ready for Team?
+**That's it!** Now you can access the Visual Editor at `https://localhost:3010/`
 
-✅ **YES, almost ready:**
+---
 
-- Your certificates are already in root (localhost.pem, localhost-key.pem)
-- They work perfectly for YOUR development
-- But teammates need to generate their own
+### **Quick Reference:**
 
-📋 **Before sharing with team:**
+| When...            | What to do                                               |
+| ------------------ | -------------------------------------------------------- |
+| Starting work      | Open 2 terminals, run both commands above                |
+| Editing content    | Go to Storyblok Visual Editor → Changes appear instantly |
+| Saving changes     | Click "Save" in Storyblok (saves to draft)               |
+| Publishing changes | Click "Publish" (goes live)                              |
+| Stopping work      | Press Ctrl+C in both terminals                           |
 
-1. Run: `git add .gitignore` (hide certificates)
-2. Push to Github
-3. Send teammates this guide → they'll generate their own certs
-
-**Result:** Team will have secure local development with proper HTTPS ✅
+---
 
 ---
 
@@ -438,41 +445,6 @@ Stop-Process -Port 3010 -Force
 
 ---
 
-### Problem: Visual Editor Shows "Connection Refused"
-
-**Possible Causes:**
-
-1. HTTPS proxy not running
-2. Visual Editor Location URL incorrect in Storyblok
-3. Port 3010 already in use
-
-**How to Debug:**
-
-```powershell
-# Check if proxy is running
-local-ssl-proxy --version
-
-# Check if port 3010 is in use
-Get-NetTCPConnection -LocalPort 3010 -ErrorAction SilentlyContinue
-```
-
-**Fix:**
-
-1. Make sure both terminals are running:
-
-   - Terminal 1: `npm run dev` (dev server on 3000)
-   - Terminal 2: `local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem` (proxy on 3010)
-
-2. Verify Visual Editor Location in Storyblok Settings:
-
-   ```
-   https://localhost:3010/api/preview?slug=
-   ```
-
-3. Refresh browser page
-
----
-
 ### Problem: "Content Not Found" in Visual Editor
 
 **Possible Causes:**
@@ -564,24 +536,99 @@ https://localhost:3010 connects to http://localhost:3000
 
 ## Next Steps
 
-1. ✅ Verify Storyblok account setup (all blocks created)
-2. ✅ Get API token → Add to `.env.local`
-3. ✅ Run dev server + HTTPS proxy → Test Visual Editor
-4. 🚧 Implement Vietnamese version with URL routing
-5. 📋 Migrate other pages (Services, About, etc.)
+1. ✅ Homepage migration complete (English & Vietnamese)
+2. ✅ Visual Editor enabled for real-time editing
+3. ✅ Share this guide with teammates
+4. ✅ Team members: Follow "In team" setup section above
 
 ---
 
 ## Reference Commands
 
-| Task                               | Command                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| Start dev server                   | `npm run dev`                                                                              |
-| Start HTTPS proxy                  | `local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem` |
-| Generate certificates (one time)   | `mkcert localhost`                                                                         |
-| Install local-ssl-proxy (one time) | `npm install -g local-ssl-proxy`                                                           |
-| Build for production               | `npm run build`                                                                            |
-| Run production build               | `npm run start`                                                                            |
-| Check Storyblok connection         | Look for "STORYBLOK FETCH DEBUG" in npm run dev console                                    |
+| Task                             | Command                                                                                    | When to use                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| **Start dev server**             | `npm run dev`                                                                              | Every work session (Terminal 1) |
+| **Start HTTPS proxy**            | `local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem` | Every work session (Terminal 2) |
+| **Generate certificates**        | `mkcert localhost`                                                                         | First-time setup only           |
+| **Install HTTPS proxy tool**     | `npm install -g local-ssl-proxy`                                                           | First-time setup only           |
+| **Build for production**         | `npm run build`                                                                            | Before deploying to production  |
+| **Run production build locally** | `npm run start`                                                                            | Testing production build        |
+
+---
+
+## How to Check Everything Works in Visual Storyblok
+
+### Before Testing:
+
+1. Make sure both terminals are running:
+
+   - Terminal 1: `npm run dev` (dev server)
+   - Terminal 2: `local-ssl-proxy ...` (HTTPS proxy)
+
+2. Storyblok workspace must have `NEXT_PUBLIC_STORYBLOK_CONTENT_API_ACCESS_TOKEN` in `.env.local`
+
+### Steps to Verify in Visual Editor:
+
+#### 1. **Open Storyblok Workspace**
+
+- Go to your Storyblok workspace
+- Find the "home" story
+- Click "Edit" to open Visual Editor
+
+#### 2. **Check Visual Editor Loads**
+
+- The Visual Editor **right panel** should show the page preview
+- You should see the banner, benefits, testimonials sections
+- No red errors in the console (open Browser DevTools → Console)
+
+#### 3. **Test Real-Time Editing**
+
+- In the right panel, scroll to the **Banner** section
+- Edit the `largeText_en` field (change the text)
+- **Expected:** Text changes appear instantly in the preview ✅
+- **If nothing happens:** Check terminal for errors, restart dev server
+
+#### 4. **Test Language Switching**
+
+- Look for **language toggle** in the preview (top-right or near title)
+- Switch from EN to VI
+- **Expected:** Vietnamese text appears (storySummary_vi, title_vi, etc.) ✅
+- **If blank:** Check that VI fields are filled in Storyblok
+
+#### 5. **Test Save & Publish**
+
+- Make a test change in Visual Editor
+- Click the **"Save" button** (top toolbar)
+- **Expected:** Change saved to draft (no errors) ✅
+- Click **"Publish"** to make it live
+
+#### 6. **Verify in Browser**
+
+- After publishing, visit `http://localhost:3000/` (or `https://localhost:3010/`)
+- **Expected:** Your published changes are visible ✅
+- **If not updated:** Clear browser cache (Ctrl+Shift+Delete) and refresh
+
+### Troubleshooting Checklist:
+
+**Visual Editor won't load?**
+
+- ☐ Check Terminal 1: dev server running? (`npm run dev`)
+- ☐ Check Terminal 2: HTTPS proxy running? (See reference commands above)
+- ☐ Check Storyblok Visual Editor Location: `https://localhost:3010/`
+- ☐ Browser console (F12) for errors
+
+**Changes don't appear?**
+
+- ☐ Refresh the preview panel in Storyblok
+- ☐ Check Terminal 1 for errors
+- ☐ Make sure you edited the `_en` or `_vi` field (not the original)
+
+**Content shows blank?**
+
+- ☐ Check `.env.local` has the API token
+- ☐ Restart dev server: `Ctrl+C`, then `npm run dev`
+- ☐ Check Storyblok API status (no outages?)
+
+**Still having issues?** Check the [Troubleshooting & Debug](#troubleshooting--debug) section for more detailed help.
 
 ---

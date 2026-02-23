@@ -1,6 +1,7 @@
 import type { OurStoryBlockStoryblok } from '@/types/storyblok';
 import { storyblokEditable } from '@storyblok/react';
 import ProfileCard from '@/components/ProfileCard';
+import { useLanguage } from '@/context/LanguageContext';
 
 // Helper function to extract text content from Storyblok rich text
 function extractTextFromRichText(node: any): string {
@@ -32,18 +33,25 @@ interface OurStoryBlockProps {
 }
 
 export default function OurStoryBlock({ blok }: OurStoryBlockProps) {
+  const { language } = useLanguage();
+
+  // Get language-specific text
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+  const contentRaw = language === 'VI' ? blok.content_vi : blok.content_en;
+  const textLink = language === 'VI' ? blok.textLink_vi : blok.textLink_en;
+
   // Convert Storyblok data to ProfileCardProps format
   const imageUrl = typeof blok.image === 'string' ? blok.image : blok.image?.filename;
 
   // Handle rich text content - extract plain text from Storyblok rich text format
-  const contentText = typeof blok.content === 'string' 
-    ? blok.content 
-    : extractTextFromRichText(blok.content || {});
+  const contentText = typeof contentRaw === 'string' 
+    ? contentRaw 
+    : extractTextFromRichText(contentRaw || {});
 
   const profileCardData = {
-    title: blok.title,
+    title,
     content: contentText,
-    textLink: blok.textLink,
+    textLink,
     image: imageUrl || '',
     href: blok.href,
     isSwapped: true, // Our Story always has image on right

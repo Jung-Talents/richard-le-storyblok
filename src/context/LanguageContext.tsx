@@ -5,26 +5,39 @@ import { LANGUAGES } from "@/constants";
 import { TranslationContent } from "@/types/translations";
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(
-  undefined
+  undefined,
 );
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>(LANGUAGES.EN);
 
   const toggleLanguage = () => {
-    setLanguage((prev) =>
-      prev === LANGUAGES.EN ? LANGUAGES.VI : LANGUAGES.EN
-    );
+    setLanguage((prev) => {
+      const newLang = prev === LANGUAGES.EN ? LANGUAGES.VI : LANGUAGES.EN;
+
+      // Log the language switch
+      if (typeof window !== "undefined") {
+        console.log("[Language] Switched to:", newLang);
+      }
+
+      return newLang;
+    });
+  };
+
+  const getStorySlug = (baseSlug: string): string => {
+    return language === LANGUAGES.VI ? `${baseSlug}-vi` : baseSlug;
   };
 
   const t = <K extends keyof TranslationContent>(
-    key: K
+    key: K,
   ): TranslationContent[K] => {
     return translations[language][key];
   };
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
+    <LanguageContext.Provider
+      value={{ language, toggleLanguage, t, getStorySlug }}
+    >
       {children}
     </LanguageContext.Provider>
   );

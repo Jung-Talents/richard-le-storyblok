@@ -1,36 +1,24 @@
 import type { ReviewBlockStoryblok } from '@/types/storyblok';
 import { storyblokEditable } from '@storyblok/react';
-import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ReviewItemProps {
   blok: ReviewBlockStoryblok;
 }
 
 export default function ReviewItem({ blok }: ReviewItemProps) {
-  // Handle missing/undefined image
-  const imageUrl = blok.image
-    ? typeof blok.image === "string"
-      ? blok.image
-      : blok.image.filename
-    : null;
+  const { language } = useLanguage();
+
+  // Get language-specific text
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+  const content = language === 'VI' ? blok.content_vi : blok.content_en;
 
   return (
     <div {...storyblokEditable(blok as any)} className="bg-gray-50 p-6 rounded-lg shadow-md h-full">
       <div className="flex items-center mb-4">
-        <div className="w-12 h-12 relative mr-4 flex-shrink-0">
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={blok.name}
-              fill
-              className="rounded-full object-cover"
-            />
-          ) : (
-            // Fallback avatar when image is missing
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
-              {blok.name.charAt(0).toUpperCase()}
-            </div>
-          )}
+        {/* Avatar with first letter of name */}
+        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm mr-4 flex-shrink-0">
+          {blok.name.charAt(0).toUpperCase()}
         </div>
         <div>
           <h4 className="font-semibold text-gray-800">{blok.name}</h4>
@@ -52,7 +40,7 @@ export default function ReviewItem({ blok }: ReviewItemProps) {
         ))}
       </div>
 
-      <p className="text-gray-700 italic">&quot;{blok.content}&quot;</p>
+      <p className="text-gray-700 italic">&quot;{content}&quot;</p>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import RightArrowGray from "public/icon/right-arrow-gray.svg";
 import RightArrow from "public/icon/right-arrow.svg";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Dynamically import SuccessStoriesCarousel to match original design
 const SuccessStoriesCarousel = dynamic(
@@ -18,6 +19,16 @@ interface BenefitsBlockProps {
 
 export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
   const [isLaptop, setIsLaptop] = useState<boolean>(false);
+  const { language } = useLanguage();
+
+  // Get language-specific text
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+  const summary = language === 'VI' ? blok.summary_vi : blok.summary_en;
+  const expertiseTitle = language === 'VI' ? blok.expertiseTitle_vi : blok.expertiseTitle_en;
+  const expertiseSummary = language === 'VI' ? blok.expertiseSummary_vi : blok.expertiseSummary_en;
+  const expertiseButtonText = language === 'VI' ? blok.expertiseButtonText_vi : blok.expertiseButtonText_en;
+  const storyTitle = language === 'VI' ? blok.storyTitle_vi : blok.storyTitle_en;
+  const storySummary = language === 'VI' ? blok.storySummary_vi : blok.storySummary_en;
 
   useEffect(() => {
     const handleScreenSize = () => {
@@ -43,7 +54,7 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
       {/* Left Section - Title */}
       <div className="col-span-3 relative z-10 xl:pl-[70px] lg:pl-[30px]">
         <h4 className="text-h5 lg:text-h4 text-white max-w-[190px]">
-          {blok.title}
+          {title}
         </h4>
       </div>
 
@@ -52,7 +63,7 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
         {/* Subsection 1: Benefit Items */}
         <div>
           <p className="mb-10 md:mb-20 lg:max-w-[80%] xl:max-w-[60%] text-body lg:text-h5 text-[#8C8C8C] lg:text-[#F5F7FA]">
-            {blok.summary}
+            {summary}
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-8">
             {blok.benefitItems?.map((item) => (
@@ -63,14 +74,14 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
 
         {/* Subsection 2: Expertise Items */}
         <div className="space-y-4 xl:pr-[70px] lg:pr-[30px]">
-          <h5 className="text-h5 text-F5F7FA">{blok.expertiseTitle}</h5>
+          <h5 className="text-h5 text-F5F7FA">{expertiseTitle}</h5>
           <div className="flex flex-col md:flex-row">
             <p className="md:w-1/2 text-body-regular md:text-body-light text-8C8C8C">
-              {blok.expertiseSummary}
+              {expertiseSummary}
             </p>
             {/* OUR SERVICES Button - matching original design */}
             <div className="md:w-1/2 flex md:justify-end my-10 md:my-0">
-              {blok.expertiseButtonText && blok.expertiseButtonLink && (
+              {expertiseButtonText && blok.expertiseButtonLink && (
                 isLaptop ? (
                   <ButtonWithIcon
                     icon={RightArrowGray}
@@ -80,7 +91,7 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
                     haveLineAnimation={true}
                     isLineWhite={true}
                   >
-                    {blok.expertiseButtonText}
+                    {expertiseButtonText}
                   </ButtonWithIcon>
                 ) : (
                   <ButtonWithIcon
@@ -91,7 +102,7 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
                     haveLineAnimation={true}
                     isLineWhite={true}
                   >
-                    {blok.expertiseButtonText}
+                    {expertiseButtonText}
                   </ButtonWithIcon>
                 )
               )}
@@ -109,8 +120,10 @@ export default function BenefitsBlock({ blok }: BenefitsBlockProps) {
         {blok.successImages && blok.successImages.length > 0 && (
           <SuccessStoriesCarousel
             blok={{
-              title: blok.storyTitle,
-              summary: blok.storySummary,
+              title_en: blok.storyTitle_en,
+              title_vi: blok.storyTitle_vi,
+              summary_en: blok.storySummary_en,
+              summary_vi: blok.storySummary_vi,
               successImages: blok.successImages,
               _uid: `carousel-${blok._uid}`,
               component: "success-stories-carousel",

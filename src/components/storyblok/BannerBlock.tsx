@@ -1,6 +1,7 @@
 import type { BannerBlockStoryblok } from '@/types/storyblok';
 import { storyblokEditable } from '@storyblok/react';
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface BannerBlockProps {
   blok: BannerBlockStoryblok;
@@ -8,6 +9,7 @@ interface BannerBlockProps {
 
 export default function BannerBlock({ blok }: BannerBlockProps) {
   const [isMobile, setIsMobile] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
@@ -15,6 +17,10 @@ export default function BannerBlock({ blok }: BannerBlockProps) {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Get language-specific text
+  const largeText = language === 'VI' ? blok.largeText_vi : blok.largeText_en;
+  const shortText = language === 'VI' ? blok.shortText_vi : blok.shortText_en;
 
   // Handle both string and object image formats from Storyblok
   const backgroundImageUrl = blok.backgroundImage
@@ -43,7 +49,7 @@ export default function BannerBlock({ blok }: BannerBlockProps) {
       {/* Content and Overlay - positioned at bottom like original */}
       <div className="absolute inset-0 z-10 flex h-full items-end md:p-14 p-3">
         <h1 className="md:text-h1 text-h3 text-white max-w-[65%] md:max-w-[75%] xl:max-w-[60%]">
-          {isMobile ? blok.shortText : blok.largeText}
+          {isMobile ? shortText : largeText}
         </h1>
       </div>
     </div>

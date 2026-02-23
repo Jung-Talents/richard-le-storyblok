@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import NavigationButton from "@/components/NavigationButton";
+import { useLanguage } from "@/context/LanguageContext";
 import "swiper/css";
 import "swiper/css/navigation";
 
@@ -17,6 +18,7 @@ export default function SuccessStoriesCarousel({
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
   const swiperRef = useRef<any>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const swiper = swiperRef.current;
@@ -44,6 +46,10 @@ export default function SuccessStoriesCarousel({
     swiperRef.current?.slidePrev();
   };
 
+  // Get language-specific text
+  const title = language === 'VI' ? blok.title_vi : blok.title_en;
+  const summary = language === 'VI' ? blok.summary_vi : blok.summary_en;
+
   return (
     <div
       {...storyblokEditable(blok as any)}
@@ -51,11 +57,11 @@ export default function SuccessStoriesCarousel({
     >
       <div className="xl:pr-[70px] lg:pr-[30px]">
         <h5 className="mb-4 text-h5 text-white">
-          {blok.title}
+          {title}
         </h5>
         <div className="flex flex-col md:flex-row">
           <p className="md:w-1/2 text-body-regular md:text-body-light text-[#8C8C8C]">
-            {blok.summary}
+            {summary}
           </p>
 
           {/* Navigation Button for Desktop */}
