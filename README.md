@@ -1,5 +1,19 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## 📋 Homepage CMS Migration
+
+**🚀 The homepage is now integrated with Storyblok CMS for content management!**
+
+For complete setup, testing, and troubleshooting guides, see [HOMEPAGE_STORYBLOK_MIGRATION.md](HOMEPAGE_STORYBLOK_MIGRATION.md).
+
+**Quick Summary:**
+
+- ✅ Visual Editor enabled for real-time content updates
+- ✅ English homepage migrated and tested
+- 🚧 Vietnamese version in progress
+
+---
+
 ## Getting Started
 
 First, run the development server:

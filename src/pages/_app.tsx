@@ -5,6 +5,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
+import StoryblokProvider from "@/components/StoryblokProvider";
 
 const DynamicLanguageProvider = dynamic(
   () => import("@/context/LanguageProviderWrapper"),
@@ -20,19 +21,21 @@ const inter = Be_Vietnam_Pro({
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <DynamicLanguageProvider>
-      <main className={inter.className}>
-        <GoogleAnalytics
-          GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
-        />
-        <Navbar />
-        {/* <GoogleReCaptchaProvider
-          reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
-        > */}
-        <Component {...pageProps} />
-        {/* </GoogleReCaptchaProvider> */}
-        <Footer />
-      </main>
-    </DynamicLanguageProvider>
+    <StoryblokProvider>
+      <DynamicLanguageProvider>
+        <main className={inter.className}>
+          <GoogleAnalytics
+            GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
+          />
+          <Navbar />
+          {/* <GoogleReCaptchaProvider
+            reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
+          > */}
+          <Component {...pageProps} />
+          {/* </GoogleReCaptchaProvider> */}
+          <Footer />
+        </main>
+      </DynamicLanguageProvider>
+    </StoryblokProvider>
   );
 }
